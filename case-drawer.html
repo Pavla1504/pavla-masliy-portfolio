@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>«Штора»: миграция компонента и гайд — Павла Маслий</title>
+<link rel="icon" type="image/png" href="images/favicon.png"><meta property="og:title" content="Компонент Drawer и гайд с ИИ — кейс"><meta property="og:description" content="Миграция компонента по 10+ сценариям и гайд дизайн-системы, собранный с ИИ за три итерации."><meta property="og:type" content="website"><meta property="og:url" content="https://pavla-masliy.vercel.app/case-drawer.html"><meta property="og:image" content="https://pavla-masliy.vercel.app/images/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <div class="brand">ПМ <span>Product Designer · B2B финтех</span></div>
+    <nav class="top-nav">
+      <a href="index.html">← Кейсы</a>
+      <a href="index.html#about">О работе</a>
+      <a href="mailto:pavla@masliy.ru">email</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="case-header">
+    <a class="back" href="index.html">← все кейсы</a>
+    <h1>«Штора»: миграция компонента и гайд</h1>
+    <p class="ctx">Дизайн-система ЮKassa · поддержка команды онбординга</p>
+    <p class="lead">Запрос звучал как «мы обновляем компонент и нам нужны макеты всех сценариев». Я перестроила заказ на макеты в проект из трёх частей — сценарии всех мест использования, гайд по компоненту и обновление документации. Гайд собрала с помощью ИИ в три итерации: с иерархией источников и аудит-отчётом.</p>
+    <div class="fact-strip">
+      <span class="num-chip">10+ сценариев миграции</span>
+      <span class="num-chip">3 итерации с ИИ</span>
+      <span class="num-chip">все шторы в Drawer</span>
+    </div>
+  </section>
+
+  <div class="case-layout">
+
+    <div class="case-body">
+
+      <section id="context">
+        <h2>Контекст и проблема</h2>
+        <p>В дизайн-системе появился новый Drawer на базе MUI, а в продукте продолжал жить устаревший сайдбар.</p>
+        <p>Проблема была шире визуала. Фронтенд-инвентаризация нашла сайдбар в <span class="inline-num">10+ сценариях</span>, которые отрабатывали по-разному и ломали текущие сценарии в продукте.</p>
+      </section>
+
+      <section id="role">
+        <h2>Моя роль</h2>
+        <p>Вместе с фронтендом исследовали текущие сценарии и договаривались о формате передачи наработок. Задача шла как технический бэклог силами команды продукта, вне планов команды дизайн-системы.</p>
+      </section>
+
+      <section id="process">
+        <h2>Процесс</h2>
+        <ul>
+          <li>Шаг 1 — зафиксировали с разработкой места, где нужно заменить компонент.</li>
+          <li>Шаг 2 — от дизайна: описать сценарии и собрать в гайд.</li>
+          <li>Шаг 3 — от разработки: проанализировать сценарии и реализацию.</li>
+          <li>Шаг 4 — дополнить спеку для UI-документации.</li>
+        </ul>
+        <figure class="figure plate-dark-fig">
+          <div class="plate"><img src="images/drawer_01_table_16x10.png" alt="Сценарии: As is / To be / Поведение"></div>
+          <figcaption><span class="num-chip">Рис. 1</span><b>Сценарии в таблице:</b> где заменить компонент — As is / To be / Поведение.</figcaption>
+        </figure>
+      </section>
+
+      <section id="ai-guide">
+        <h2>Гайд с помощью ИИ</h2>
+        <p>Это был мой первый опыт оптимизации работы с помощью ИИ, и я построила его как конвейер из шести блоков.</p>
+        <p>Работа шла в три итерации: сначала я собрала и структурировала всё, что существует по компоненту, затем анализировала, затем формировала структуру желаемого документа. Ключ к качеству — задать ИИ иерархию и структуру источников.</p>
+        <figure class="figure">
+          <div class="plate"><img src="images/drawer_04_audit_guide_3x1.png" alt="Аудит-отчёт и структура гайда"></div>
+          <figcaption><span class="num-chip">Рис. 2</span><b>Конвейер гайда:</b> аудит-отчёт и структура итогового документа.</figcaption>
+        </figure>
+      </section>
+
+      <section id="result">
+        <h2>Результат</h2>
+        <div class="result-band">
+          <div class="grid">
+            <div class="metric">
+              <div class="m">10+ <span>сценариев</span></div>
+              <div class="l">Переведены на Drawer дизайн-системы.</div>
+            </div>
+            <div class="metric">
+              <div class="m">3 <span>итерации ИИ</span></div>
+              <div class="l">Сборка и структура → анализ → структура желаемого документа.</div>
+            </div>
+            <div class="metric">
+              <div class="m">6 <span>блоков</span></div>
+              <div class="l">Конвейер: анатомия → использование → документация → аудит → гайд.</div>
+            </div>
+            <div class="metric">
+              <div class="m">цель — <span>скилл</span></div>
+              <div class="l">ИИ-скилл, который пишет гайды по шаблону; в перспективе — библиотека использования компонентов в контексте B2B.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="reflection">
+        <h2>Рефлексия</h2>
+        <div class="reflection">
+          <p>Проект изменил моё отношение к ИИ в работе. Исследование помогает сделать хороший запрос. Второй урок — про масштаб: заказ «нужны макеты» вырос в сценарии, гайд и идею для квартальной активности.</p>
+        </div>
+      </section>
+
+    </div>
+
+    <aside class="case-rail">
+      <div class="rail-block">
+        <h4>Содержание</h4>
+        <nav class="toc">
+          <a href="#context" class="active">Контекст и проблема</a>
+          <a href="#role">Моя роль</a>
+          <a href="#process">Процесс</a>
+          <a href="#ai-guide">Гайд с помощью ИИ</a>
+          <a href="#result">Результат</a>
+          <a href="#reflection">Рефлексия</a>
+        </nav>
+      </div>
+      <div class="rail-block numbers">
+        <h4>Цифры кейса</h4>
+        <div class="rail-num"><div class="n">10+</div><div class="l">сценариев переведены на Drawer</div></div>
+        <div class="rail-num"><div class="n">6</div><div class="l">блоков-конвейера гайда</div></div>
+        <div class="rail-num"><div class="n">3</div><div class="l">итерации работы с ИИ</div></div>
+      </div>
+    </aside>
+
+  </div>
+
+  <div class="next-case">
+    <a href="index.html">
+      <div>
+        <p class="t">Все кейсы →</p>
+        <p class="d">Вернуться к списку: диспуты · онбординг · меню · чеки · штора</p>
+      </div>
+      <span class="num-chip">пять кейсов</span>
+    </a>
+  </div>
+
+</main>
+
+</body>
+</html>

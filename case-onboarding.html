@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Рефакторинг онбординга — Павла Маслий</title>
+<link rel="icon" type="image/png" href="images/favicon.png"><meta property="og:title" content="Рефакторинг онбординга ЮKassa — кейс"><meta property="og:description" content="Перенос первого шага подключения до анкеты: сохранение прогресса, бесшовный сценарий, A/B на ИП."><meta property="og:type" content="website"><meta property="og:url" content="https://pavla-masliy.vercel.app/case-onboarding.html"><meta property="og:image" content="https://pavla-masliy.vercel.app/images/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <div class="brand">ПМ <span>Product Designer · B2B финтех</span></div>
+    <nav class="top-nav">
+      <a href="index.html">← Кейсы</a>
+      <a href="index.html#about">О работе</a>
+      <a href="mailto:pavla@masliy.ru">email</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="case-header">
+    <a class="back" href="index.html">← все кейсы</a>
+    <h1>Рефакторинг онбординга</h1>
+    <p class="ctx">B2B · онлайн-онбординг</p>
+    <p class="lead">Чтобы начать принимать платежи, мерчант заполняет анкету и подписывает договор. Блок «Приём платежей на сайте» внутри анкеты давал больше всего ошибок, возвратов к менеджеру и тормозил воронку подключения. Я спроектировала его перенос на самый первый экран регистрации и сделала сценарий бесшовным. Проект готовится к раскатке с A/B-тестом.</p>
+    <div class="fact-strip">
+      <span class="num-chip">шаг — до анкеты</span>
+      <span class="num-chip">сохранение прогресса</span>
+      <span class="num-chip">UX-тест</span>
+      <span class="num-chip">A/B тесты</span>
+      <span class="num-chip">модерируемое тестирование</span>
+    </div>
+  </section>
+
+  <div class="case-layout">
+
+    <div class="case-body">
+
+      <section id="context">
+        <h2>Контекст и проблема</h2>
+        <p>Метрики онбординга — скорость подключения (доля мерчей, вышедших в реальные платежи за <span class="inline-num">24/48 часов</span>) и конверсия из заявки в отправку анкеты. Задачу я сформулировала вместе с продактом через боль: приём платежей рушил воронку подключения, потому что именно на этом шаге возникало больше всего ошибок и возвратов к менеджеру.</p>
+      </section>
+
+      <section id="role">
+        <h2>Моя роль</h2>
+        <p>Я спроектировала перенос шага: первым экраном после регистрации становится выбор места приёма платежей — так мы поддерживаем бесшовный процесс и убираем инструкции, которыми перегружена страница анкеты. Я также предложила «онбординг в бординге» — систему подсказок, которая в будущем прорастёт в ИИ-помощника; она не вошла в скоуп этого проекта и будет реализована отдельной фичей.</p>
+        <figure class="figure">
+          <div class="plate"><img src="images/onboarding_02_summary_16x10.png" alt="Сводная доска проекта"></div>
+          <figcaption><span class="num-chip">Рис. 1</span><b>Экран регистрации:</b> выбор формы бизнеса — самый первый шаг, до анкеты.</figcaption>
+        </figure>
+      </section>
+
+      <section id="limits">
+        <h2>Ограничения</h2>
+        <ul>
+          <li>Ручки бэкэнда.</li>
+          <li>Корнер-кейсы и старые сценарии.</li>
+        </ul>
+      </section>
+
+      <section id="research">
+        <h2>Исследование</h2>
+        <p>Карта пути клиента 2023 года по онбордингу и кабинету — она задала рамку «где мы теряем мерчанта». Тайный покупатель у пяти конкурентов. Оба исследования я собрала на сводной доске проекта как вход для дизайна.</p>
+        <p>UX-тест обновлённого флоу прошёл успешно: все находки — минорные, их взяли в бэклог, а фокус сместили на раскатку и A/B.</p>
+        <figure class="figure plate-dark-fig">
+          <div class="plate"><img src="images/onboarding_01_cjm_3x1.png" alt="Карта пути клиента"></div>
+          <figcaption><span class="num-chip">Рис. 2</span><b>Карта пути клиента:</b> рамка «где мы теряем мерчанта».</figcaption>
+        </figure>
+      </section>
+
+      <section id="solution">
+        <h2>Поиск решения</h2>
+        <p>Я рассматривала несколько подходов к первому шагу и свела его к степперу. Варианты структуры проектировала и сама, и с нейросетью.</p>
+        <p>Главный принцип решения — дать только нужную информацию и не перегружать экраны инструкциями, как ранее, плавно вести пользователя по шагам. В следующей итерации усилить эффект ИИ-ассистентом.</p>
+        <figure class="figure plate-dark-fig">
+          <div class="plate"><img src="images/onboarding_03_prototype_16x10.png" alt="Прототип первого шага для ИП"></div>
+          <figcaption><span class="num-chip">Рис. 3</span><b>Прототип первого шага для ИП:</b> выбор места приёма платежей до анкеты.</figcaption>
+        </figure>
+      </section>
+
+      <section id="decisions">
+        <h2>Ключевые решения</h2>
+        <ul class="decisions">
+          <li><span class="d-num">01</span><b>Шаг «Приём платежей» для ИП перенесён на лэйаут регистрации, до основной анкеты</b></li>
+          <li><span class="d-num">02</span><b>Конверсия в сценарий входа через Сбер ID и Госуслуги</b></li>
+          <li><span class="d-num">03</span><b>Пересмотр сценария с промокодами</b></li>
+          <li><span class="d-num">04</span><b>Использование фигма-агента и нейросетей для скорости передачи в разработку интерфейсных решений</b></li>
+        </ul>
+      </section>
+
+      <section id="result">
+        <h2>Результат</h2>
+        <div class="result-band">
+          <div class="grid">
+            <div class="metric">
+              <div class="m">готов <span>к раскатке</span></div>
+              <div class="l">Для ИП — A/B на новых пользователях.</div>
+            </div>
+            <div class="metric">
+              <div class="m">UX-тест <span>успешен</span></div>
+              <div class="l">Все находки минорные и взяты в бэклог.</div>
+            </div>
+            <div class="metric">
+              <div class="m">24/48 <span>часов</span></div>
+              <div class="l">Скорость подключения — метрика, по которой будем судить.</div>
+            </div>
+            <div class="metric">
+              <div class="m">будущие <span>итерации</span></div>
+              <div class="l">В ходе проектирования выявили, какими фичами можно усилить эффект.</div>
+            </div>
+            <div class="nda-line">Метрику обновлю по итогам <span class="nda">A/B</span>.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="reflection">
+        <h2>Рефлексия</h2>
+        <div class="reflection">
+          <p>Это тот проект, в котором лечили не только боли мерчей, но и технические проблемы. Удалось протащить новые решения и сделать себе полезный задел на будущее. Полечили ручки бэкэнда, которые так или иначе будут использоваться дальше и закрывать боли разработки, упростили первый шаг мерчантам.</p>
+        </div>
+      </section>
+
+    </div>
+
+    <aside class="case-rail">
+      <div class="rail-block">
+        <h4>Содержание</h4>
+        <nav class="toc">
+          <a href="#context" class="active">Контекст и проблема</a>
+          <a href="#role">Моя роль</a>
+          <a href="#limits">Ограничения</a>
+          <a href="#research">Исследование</a>
+          <a href="#solution">Поиск решения</a>
+          <a href="#decisions">Ключевые решения</a>
+          <a href="#result">Результат</a>
+          <a href="#reflection">Рефлексия</a>
+        </nav>
+      </div>
+      <div class="rail-block numbers">
+        <h4>Цифры кейса</h4>
+        <div class="rail-num"><div class="n">24/48 ч</div><div class="l">скорость подключения — главная метрика зоны</div></div>
+        <div class="rail-num"><div class="n">5</div><div class="l">конкурентов в «тайном покупателе»</div></div>
+        <div class="rail-num"><div class="n">A/B</div><div class="l">тест на новых пользователях ИП — следующий шаг</div></div>
+      </div>
+    </aside>
+
+  </div>
+
+  <div class="next-case">
+    <a href="case-menu.html">
+      <div>
+        <p class="t">Меню сайта →</p>
+        <p class="d">Навигация на данных: 79 % кликов в два пункта — пересборка в одно меню</p>
+      </div>
+      <span class="num-chip">следующий кейс</span>
+    </a>
+  </div>
+
+</main>
+
+</body>
+</html>

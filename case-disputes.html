@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Спорные операции в личном кабинете ЮKassa — Павла Маслий</title>
+<link rel="icon" type="image/png" href="images/favicon.png"><meta property="og:title" content="Спорные операции в ЛК ЮKassa — кейс"><meta property="og:description" content="Раздел чарджбэков в личном кабинете мерчанта: исследование, два UX-теста, выпуск и ответы на споры из кабинета."><meta property="og:type" content="website"><meta property="og:url" content="https://pavla-masliy.vercel.app/case-disputes.html"><meta property="og:image" content="https://pavla-masliy.vercel.app/images/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <div class="brand">ПМ <span>Product Designer · B2B финтех</span></div>
+    <nav class="top-nav">
+      <a href="index.html">← Кейсы</a>
+      <a href="index.html#about">О работе</a>
+      <a href="mailto:pavla@masliy.ru">email</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="case-header">
+    <a class="back" href="index.html">← все кейсы</a>
+    <h1>Спорные операции в личном кабинете ЮKassa</h1>
+    <p class="ctx">B2B · личный кабинет мерчанта</p>
+    <p class="lead">Чарджбэк — спор, который покупатель открывает через свой банк. Раньше мерчант узнавал о нём из письма в почте и выяснял статус у менеджера. Я спроектировала раздел «Спорные операции» в личном кабинете: сначала список споров со статусами и историей, затем — возможность ответить на спор прямо из кабинета. Функциональность выпущена на прод; сейчас в работе следующая итерация.</p>
+    <div class="fact-strip">
+      <span class="num-chip">5 200 споров/мес</span>
+      <span class="num-chip">300 мерчантов затронуты</span>
+      <span class="num-chip">11 мерчантов в UX-тесте</span>
+      <span class="num-chip">3 дня на ответ</span>
+    </div>
+  </section>
+
+  <div class="case-layout">
+
+    <div class="case-body">
+
+      <section id="context">
+        <h2>Контекст и проблема</h2>
+        <p>ЮKassa — эквайер: банк-партнёр присылает реестр оспариваемых операций, претензионный департамент заводит их в CRM и пишет мерчанту, мерчант отвечает документами, департамент передаёт ответ в банк. Весь цикл жил в почте.</p>
+        <p>Цифры обоснования проекта (среднее за месяц, Q3–Q4 2022): <span class="inline-num">5 200 споров</span>, затронуты <span class="inline-num">300 мерчантов</span> (в среднем 17 споров на каждого, у крупного сегмента — 42). Опрос пользователей показал, что <span class="inline-num">48,65 % «непонятно»</span>, <span class="inline-num">51,35 % «неудобно»</span>. Претензионный отдел получал вопросы о статусах еженедельно, а мерчанты теряли деньги, пропуская письма: на ответ даётся 3 рабочих дня, иначе спор автоматически закрывается в пользу покупателя.</p>
+      </section>
+
+      <section id="role">
+        <h2>Моя роль</h2>
+        <p>Я подключилась к проекту в 2024 году и вела дизайн первой итерации — «отображение споров в ЛК»: исследование, концепты, макеты, прототипы, сопровождение запуска. Прототипы для обоих UX-тестов готовила я и участвовала во всех исследовательских сессиях, кейсы отбирали вместе с исследователем. Вторая итерация — «ответы из ЛК» — сделана в 2026 году; в кейсе показываю её как развитие. Третьей итерацией станут массовые ответы.</p>
+      </section>
+
+      <section id="limits">
+        <h2>Ограничения</h2>
+        <ul>
+          <li>Три внешние системы: 1С CRM (истина по статусам), BI, данные в Checkout-info. Рассинхрон кабинета и CRM — до 15 минут.</li>
+          <li>Статус меняет только сотрудник претензионного департамента.</li>
+          <li>Проект затронул несколько департаментов: проблему терминологии закрыла глоссарием и общими встречами; менеджеры претензионного отдела показали команде, как устроена работа с диспутами.</li>
+        </ul>
+      </section>
+
+      <section id="research">
+        <h2>Исследование</h2>
+        <p>Первое исследование (2023, до меня): 4 глубинных интервью и опрос (65 мерчантов, 42 полных ответа). Вывод: процесс непрозрачен, статусы отслеживать негде. За отдельную вкладку — <span class="inline-num">40 голосов</span>, за фильтрацию платежей — <span class="inline-num">37</span>: исследования не дали однозначного ответа.</p>
+        <p>UX-тест прототипа (декабрь 2024, 11 мерчантов, мой прототип): задания выполнялись (поиск споров <span class="inline-num">85,7 %</span>, фильтры <span class="inline-num">100 %</span>, детали <span class="inline-num">82,7 %</span>), но мы получили 10 проблем интерпретации: счётчик «спорных» читался двояко («новые» или «в работе»), дату под статусом принимали за дату статуса, термины «преарбитраж» и «арбитраж» пугали, причина спора в виде чипа не считывалась как причина.</p>
+      </section>
+
+      <section id="solution">
+        <h2>Поиск решения</h2>
+        <p>Открытый вопрос «отдельный раздел в меню или вкладка в платежах» я решила через аргумент сущности: <b>диспут — свойство платежа</b>; не было бы платежа — не было бы и спора. Раздел появился вкладкой «Спорные» на странице «История платежей».</p>
+        <p>Фильтры в шторе — идея дизайна, протестированная на UX-тесте: снять когнитивную нагрузку на странице списка и дать вариативность.</p>
+        <figure class="figure plate-dark-fig">
+          <div class="plate"><img src="images/disputes_01_list.png" alt="Вкладка «Спорные» в «Истории платежей»"></div>
+          <figcaption><span class="num-chip">Рис. 1</span><b>Вкладка «Спорные» в «Истории платежей»</b> — диспут — свойство платежа.</figcaption>
+        </figure>
+        <figure class="figure plate-dark-fig">
+          <div class="plate"><img src="images/disputes_02_history.png" alt="Лента истории спора"></div>
+          <figcaption><span class="num-chip">Рис. 2</span><b>Единая лента истории:</b> движения денег и смены статусов — один поток.</figcaption>
+        </figure>
+      </section>
+
+      <section id="decisions">
+        <h2>Ключевые решения</h2>
+        <ul class="decisions">
+          <li><span class="d-num">01</span><b>Единая лента истории</b></li>
+          <li><span class="d-num">02</span><b>Фильтры в шторе</b></li>
+          <li><span class="d-num">03</span><b>Онбординг-подсказка о новом разделе</b></li>
+          <li><span class="d-num">04</span><b>Ответ из личного кабинета</b></li>
+        </ul>
+        <figure class="figure plate-dark-fig">
+          <div class="plate"><img src="images/disputes_03_correspondence_1.png" alt="Волна 2026: переписка по диспуту"></div>
+          <figcaption><span class="num-chip">Рис. 3</span><b>Волна 2026: переписка по диспуту</b> — письма департамента в истории спора.</figcaption>
+        </figure>
+        <figure class="figure plate-dark-fig">
+          <div class="plate"><img src="images/disputes_04_correspondence_2.png" alt="Волна 2026: переписка по диспуту, продолжение"></div>
+          <figcaption><span class="num-chip">Рис. 4</span><b>Волна 2026: переписка по диспуту</b> — продолжение сценария.</figcaption>
+        </figure>
+        <figure class="figure plate-dark-fig">
+          <div class="plate"><img src="images/disputes_05_mass_answer.png" alt="Массовый ответ"></div>
+          <figcaption><span class="num-chip">Рис. 5</span><b>Третья итерация: массовый ответ</b> из личного кабинета.</figcaption>
+        </figure>
+      </section>
+
+      <section id="result">
+        <h2>Результат</h2>
+        <div class="result-band">
+          <div class="grid">
+            <div class="metric">
+              <div class="m">прод <span>04.2025</span></div>
+              <div class="l">Первая волна — отображение споров в ЛК и раскатка на тестовую группу.</div>
+            </div>
+            <div class="metric">
+              <div class="m">11 <span>из 14</span></div>
+              <div class="l">Организаций тестовой группы зашли в раздел в первые недели.</div>
+            </div>
+            <div class="metric">
+              <div class="m">ответы <span>из ЛК</span></div>
+              <div class="l">Вторая итерация — одиночный ответ из ЛК.</div>
+            </div>
+            <div class="metric">
+              <div class="m">метрика</div>
+              <div class="l">Снижение обращений, доля ответов из ЛК.</div>
+            </div>
+            <div class="nda-line">Цифры эффекта — <span class="nda">под NDA</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="reflection">
+        <h2>Рефлексия</h2>
+        <div class="reflection">
+          <p>Проект научил меня двум вещам. Первая — исследования не всегда дают готовый ответ: сортировка «отдельная вкладка против фильтра» закончилась паритетом, и решение пришлось принимать через аргументацию в пользу сущности, а не через цифры. Вторая — в процессах с чужими системами дизайн-задача начинается не с экрана, а с вопроса «кто владеет информацией» и как начать говорить «на одном языке».</p>
+        </div>
+      </section>
+
+    </div>
+
+    <aside class="case-rail">
+      <div class="rail-block">
+        <h4>Содержание</h4>
+        <nav class="toc">
+          <a href="#context" class="active">Контекст и проблема</a>
+          <a href="#role">Моя роль</a>
+          <a href="#limits">Ограничения</a>
+          <a href="#research">Исследование</a>
+          <a href="#solution">Поиск решения</a>
+          <a href="#decisions">Ключевые решения</a>
+          <a href="#result">Результат</a>
+          <a href="#reflection">Рефлексия</a>
+        </nav>
+      </div>
+      <div class="rail-block numbers">
+        <h4>Цифры кейса</h4>
+        <div class="rail-num"><div class="n">5 200</div><div class="l">споров в месяц — обоснование проекта</div></div>
+        <div class="rail-num"><div class="n">300</div><div class="l">мерчантов затронуты</div></div>
+        <div class="rail-num"><div class="n">11 / 14</div><div class="l">организаций тестовой группы зашли в раздел</div></div>
+        <div class="rail-num"><div class="n">3 дня</div><div class="l">на ответ, иначе спор закрывается в пользу покупателя</div></div>
+      </div>
+    </aside>
+
+  </div>
+
+  <div class="next-case">
+    <a href="case-onboarding.html">
+      <div>
+        <p class="t">Онбординг ЮKassa →</p>
+        <p class="d">Первый шаг подключения: способ приёма платежей до анкеты</p>
+      </div>
+      <span class="num-chip">следующий кейс</span>
+    </a>
+  </div>
+
+</main>
+
+</body>
+</html>

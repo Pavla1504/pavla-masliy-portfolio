@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Навигация на сайте ЮKassa — Павла Маслий</title>
+<link rel="icon" type="image/png" href="images/favicon.png"><meta property="og:title" content="Навигация на сайте ЮKassa — кейс"><meta property="og:description" content="Пересборка меню на данных: 79 % кликов в двух пунктах, 103 ответа сортировки, A/B в пользу нового варианта."><meta property="og:type" content="website"><meta property="og:url" content="https://pavla-masliy.vercel.app/case-menu.html"><meta property="og:image" content="https://pavla-masliy.vercel.app/images/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <div class="brand">ПМ <span>Product Designer · B2B финтех</span></div>
+    <nav class="top-nav">
+      <a href="index.html">← Кейсы</a>
+      <a href="index.html#about">О работе</a>
+      <a href="mailto:pavla@masliy.ru">email</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="case-header">
+    <a class="back" href="index.html">← все кейсы</a>
+    <h1>Навигация на сайте ЮKassa</h1>
+    <p class="ctx">сайт yookassa.ru</p>
+    <p class="lead">Два из шести пунктов верхнего меню собирали 79 % кликов — и 90 % этого трафика заканчивалось ничем: пользователи упирались в выпадающее меню и уходили. На основе аналитики кликов, карточной сортировки и UX-теста я пересобрала навигацию.</p>
+    <div class="fact-strip">
+      <span class="num-chip">79 % кликов в два пункта</span>
+      <span class="num-chip">90 % трафика терялось</span>
+      <span class="num-chip">103 ответа в карточной сортировке</span>
+      <span class="num-chip">A/B в пользу нового варианта</span>
+      <span class="num-chip">запуск 01.09.2026</span>
+    </div>
+  </section>
+
+  <div class="case-layout">
+
+    <div class="case-body">
+
+      <section id="context">
+        <h2>Контекст и проблема</h2>
+        <p>Сайт — витрина привлечения: мерчант ищет эквайринг, сравнивает тарифы и решается на подключение.</p>
+        <p>Проблема была измерена до старта дизайна. Продакт посчитал клики по <span class="inline-num">226 тысячам визитов</span> и выяснил, что большинство кликов не вели дальше первых двух пунктов меню. Ссылки внутри меню собирали от 0,04 % до 2,64 %. Тарифы — самый нужный пункт — имели 2,64 % и были спрятаны на втором уровне бокового меню.</p>
+        <p>Качественные причины:</p>
+        <ul>
+          <li>разница между названиями разделов не была понятной;</li>
+          <li>сортировка разделов «по функциям» и «по типам бизнеса» перемешана, ссылки дублируются;</li>
+          <li>при диагональном движении мышкой блок меню «слетает».</li>
+        </ul>
+        <figure class="figure plate-dark-fig">
+          <div class="plate"><img src="images/menu_03_research_notes_1_16x10.png" alt="Проценты кликов на набросках структуры"></div>
+          <figcaption><span class="num-chip">Рис. 1</span><b>Данные на вариантах:</b> проценты кликов прямо на набросках структуры.</figcaption>
+        </figure>
+      </section>
+
+      <section id="role">
+        <h2>Моя роль</h2>
+        <p>К исследованию подключилась через результаты: UX-тесты проходили на текущем на тот момент меню и показали его слабости — до вложенных разделов пользователи не доходили. В январе 2026 я начала проектирование и провела три итерации структуры: от анализа результатов и вариантов до прототипов и компонентов.</p>
+      </section>
+
+      <section id="limits">
+        <h2>Ограничения</h2>
+        <ul>
+          <li>Меню должно быть управляемым без разработчиков: контент менеджерами — через внутренний инструмент, плюс требования отказа от legacy-приложения.</li>
+          <li>Внешняя зависимость: некоторые разделы не вошли в скоуп из-за неподписанных договоров партнёров, их решили добавлять по готовности.</li>
+          <li>Маркетинговая воронка: вынесение тарифов в меню согласовали с маркетингом.</li>
+        </ul>
+      </section>
+
+      <section id="research">
+        <h2>Исследование</h2>
+        <p>Три источника, и каждый о своём:</p>
+        <p><b>Аналитика кликов</b> — где меню теряет людей.</p>
+        <p><b>Карточная сортировка</b> (103 ответа, не-пользователи, ищущие эквайринг). Самые однозначные карточки: «Выплаты» — <span class="inline-num">81 %</span> в свою категорию, «Приём платежей для самозанятых» — <span class="inline-num">59 %</span>. Самые размытые: «Тарифы» разложили по 10 категориям (модальная доля 23,8 %), «Безопасная сделка» — 19,8 %. Прямой вопрос «как назовёте главную категорию с основными услугами» — <span class="inline-num">53,5 %</span> выбрали вариант из корня «возможности». И вопрос «что посмотрите перед подключением»: Тарифы — 63 %, Как подключить — 51 %, Способы оплаты — 46 %. Заявленный интерес и реальные клики расходились в разы — это стало отдельным выводом.</p>
+        <p><b>UX-тест и анализ конкурентов.</b></p>
+        <figure class="figure plate-dark-fig">
+          <div class="plate"><img src="images/menu_03_research_notes_2_16x10.png" alt="Результаты сортировки и UX-теста"></div>
+          <figcaption><span class="num-chip">Рис. 2</span><b>Результаты исследований</b> — сортировка и UX-тест на доске.</figcaption>
+        </figure>
+      </section>
+
+      <section id="solution">
+        <h2>Поиск решения</h2>
+        <p>Я проработала структуру в три итерации (январь 2026). Варианты генерировала и с нейросетью: часть моих догадок она подтвердила, но полноэкранный вариант получился перегруженным и не фокусировал взгляд на разделах — отклонила. Частотные разделы вынесла на первый уровень в выпадающем блоке. Победила группировка по функциям: три колонки — «Приём платежей», «Для роста конверсии», «Выплаты» — а сегменты («Для самозанятых», «Крупному бизнесу») стали пунктами внутри колонок, а не принципом деления.</p>
+        <p>Компромиссы с маркетингом и редакцией: «Тарифы» в хэдер не вынесли — маркетинг объяснил, что это ломает их воронку. Меню сознательно не переносили на новый движок целиком — чтобы сохранить гибкость разработки.</p>
+        <figure class="figure plate-dark-fig">
+          <div class="plate"><img src="images/menu_04_ai_variants_2_16x10.png" alt="Варианты структуры с нейросетью"></div>
+          <figcaption><span class="num-chip">Рис. 3</span><b>Варианты с нейросетью:</b> полноэкранный вариант отклонён.</figcaption>
+        </figure>
+        <figure class="figure plate-dark-fig">
+          <div class="plate"><img src="images/menu_04_ai_variants_1_16x10.png" alt="Варианты структуры с нейросетью, продолжение"></div>
+          <figcaption><span class="num-chip">Рис. 4</span><b>Варианты с нейросетью</b> — продолжение проработки.</figcaption>
+        </figure>
+      </section>
+
+      <section id="decisions">
+        <h2>Ключевые решения</h2>
+        <ul class="decisions">
+          <li><span class="d-num">01</span><b>Один пункт вместо двух: «Платёжные решения» + «Сервисы» → «Решения для бизнеса»</b></li>
+          <li><span class="d-num">02</span><b>Три колонки по одному принципу «функции»</b></li>
+          <li><span class="d-num">03</span><b>Механика: меню на всю ширину контентной области</b></li>
+          <li><span class="d-num">04</span><b>Промо-карусель справа: офферы с равным весом на всех диапазонах ширины — вместо статичных карточек в глубине меню</b></li>
+          <li><span class="d-num">05</span><b>Футер перегруппирован в шесть смысловых колонок + поиск по сайту</b></li>
+          <li><span class="d-num">06</span><b>Состояния и компоненты: четыре диапазона ширины + прототипы поведения</b></li>
+        </ul>
+        <figure class="figure plate-dark-fig">
+          <div class="plate"><img src="images/menu_06_states_16x10.png" alt="Состояния и прототипы"></div>
+          <figcaption><span class="num-chip">Рис. 5</span><b>Состояния и прототипы:</b> четыре диапазона ширины и поведение меню.</figcaption>
+        </figure>
+      </section>
+
+      <section id="result">
+        <h2>Результат</h2>
+        <div class="result-band">
+          <div class="grid">
+            <div class="metric">
+              <div class="m">новое <span>меню</span></div>
+              <div class="l">На yookassa.ru.</div>
+            </div>
+            <div class="metric">
+              <div class="m">A/B <span>в пользу нового</span></div>
+              <div class="l">Кликов по меню стало больше.</div>
+            </div>
+            <div class="metric">
+              <div class="m">+5 % <span>— цель</span></div>
+              <div class="l">Целевая метрика проекта: прирост конверсии в «заявки».</div>
+            </div>
+            <div class="nda-line">Метрики A/B — <span class="nda">под NDA</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="reflection">
+        <h2>Рефлексия</h2>
+        <div class="reflection">
+          <p>Самое ценное в проекте — поиск компромисса между маркетингом, разработкой и пользователями. Нейросеть оказалась полезной как генератор вариантов — три итерации структуры я делала сама, но ИИ подсказала, где мои гипотезы слабы.</p>
+        </div>
+      </section>
+
+    </div>
+
+    <aside class="case-rail">
+      <div class="rail-block">
+        <h4>Содержание</h4>
+        <nav class="toc">
+          <a href="#context" class="active">Контекст и проблема</a>
+          <a href="#role">Моя роль</a>
+          <a href="#limits">Ограничения</a>
+          <a href="#research">Исследование</a>
+          <a href="#solution">Поиск решения</a>
+          <a href="#decisions">Ключевые решения</a>
+          <a href="#result">Результат</a>
+          <a href="#reflection">Рефлексия</a>
+        </nav>
+      </div>
+      <div class="rail-block numbers">
+        <h4>Цифры кейса</h4>
+        <div class="rail-num"><div class="n">79 %</div><div class="l">кликов собирали два пункта меню</div></div>
+        <div class="rail-num"><div class="n">90 %</div><div class="l">этого трафика терялось</div></div>
+        <div class="rail-num"><div class="n">103</div><div class="l">ответа карточной сортировки</div></div>
+        <div class="rail-num"><div class="n">226 тыс.</div><div class="l">визитов в анализе кликов</div></div>
+        <div class="rail-num"><div class="n">+5 %</div><div class="l">цель прироста конверсии в «заявки»</div></div>
+      </div>
+    </aside>
+
+  </div>
+
+  <div class="next-case">
+    <a href="case-receipts.html">
+      <div>
+        <p class="t">Чеки от ЮKassa →</p>
+        <p class="d">Две итерации селф-сервиса: от заявления в поддержку к осознанной воронке</p>
+      </div>
+      <span class="num-chip">следующий кейс</span>
+    </a>
+  </div>
+
+</main>
+
+</body>
+</html>
